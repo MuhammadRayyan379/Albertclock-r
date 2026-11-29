@@ -319,21 +319,25 @@
         </div>
     </div>
 
-    <div id="modal" class="modal-overlay" onclick="closeModal()">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <button class="modal-close" onclick="closeModal()">&times;</button>
-            <div class="modal-body">
-                <img id="mImg" class="modal-img" src="" alt="Watch Image">
-                <div class="modal-info">
-                    <h3 id="mBrand"></h3>
-                    <p id="mPrice" class="mprice"></p>
-                    <p><strong>Movement:</strong> <span id="mMove"></span></p>
-                    <p><strong>Water Resistance:</strong> <span id="mWater"></span></p>
-                    <p><strong>Year:</strong> <span id="mYear"></span></p>
-                    <p><strong>Warranty:</strong> <span id="mWar"></span></p>
-                    <div class="mbtns">
-                        <button class="btn-gold" onclick="buyNow()">Buy Now</button>
-                        <button class="btn-book" onclick="bookWatch()">Book Appointment</button>
+    <div class="modal fade" id="watchModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mBrand"></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="mImg" class="modal-img" src="" alt="Watch Image">
+                    <div class="modal-info">
+                        <p id="mPrice" class="mprice"></p>
+                        <p><strong>Movement:</strong> <span id="mMove"></span></p>
+                        <p><strong>Water Resistance:</strong> <span id="mWater"></span></p>
+                        <p><strong>Year:</strong> <span id="mYear"></span></p>
+                        <p><strong>Warranty:</strong> <span id="mWar"></span></p>
+                        <div class="mbtns">
+                            <button class="btn-gold" onclick="buyNow()">Buy Now</button>
+                            <button class="btn-book" onclick="bookWatch()">Book Appointment</button>
+                        </div>
                     </div>
                 </div>
             </div>

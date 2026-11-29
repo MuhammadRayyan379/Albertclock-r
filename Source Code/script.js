@@ -90,13 +90,20 @@ function openModal(btn) {
         document.getElementById("mWar").innerText = watchData[brand].war;
     }
 
-    document.getElementById("modal").classList.add("show");
+    var mEl = document.getElementById("watchModal");
+    if (mEl) {
+        var modal = bootstrap.Modal.getInstance(mEl) || new bootstrap.Modal(mEl);
+        modal.show();
+    }
 }
 
 function closeModal() {
-    let m = document.getElementById("modal");
-    if (m) {
-        m.classList.remove("show");
+    var mEl = document.getElementById("watchModal");
+    if (mEl) {
+        var modal = bootstrap.Modal.getInstance(mEl);
+        if (modal) {
+            modal.hide();
+        }
     }
 }
 
