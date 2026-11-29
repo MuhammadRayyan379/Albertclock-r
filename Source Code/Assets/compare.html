@@ -58,6 +58,26 @@
         <p>Select any two timepieces to compare their specifications side-by-side</p>
     </div>
 
+<div class="container my-5">
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">First Watch</label>
+                <select id="watch1" class="form-select"></select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Second Watch</label>
+                <select id="watch2" class="form-select"></select>
+            </div>
+        </div>
+
+        <div class="text-center my-4">
+            <button class="btn btn-gold" onclick="compareWatches()">Compare Now</button>
+        </div>
+
+        <div id="result"></div>
+    </div>    
+
 <script src="../script.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>

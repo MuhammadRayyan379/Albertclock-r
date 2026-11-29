@@ -2,7 +2,7 @@ var count = localStorage.getItem("visitorCount");
 if (count === null) {
     count = 1;
 } else {
-    count = parseInt(count);
+    count = parseInt(count) + 1;
 }
 localStorage.setItem("visitorCount", count);
 var vEl = document.getElementById("visitorCount");
@@ -100,8 +100,92 @@ function closeModal() {
     }
 }
 
+function buyNow() {
+    var brand = document.getElementById("mBrand").innerText;
+    var price = document.getElementById("mPrice").innerText;
+    var confirmed = confirm("Buy " + brand + " for " + price + "?\n\nYou will be redirected to our contact page to complete your order.");
+    if (confirmed) {
+        window.location.href = "contact.html";
+    }
+}
+
+function bookWatch() {
+    var brand = document.getElementById("mBrand").innerText;
+    alert("Appointment booked for: " + brand + "\n\nOur team will contact you shortly to confirm your appointment.");
+    closeModal();
+}
+
 function sendMsg(event) {
     event.preventDefault();
     alert("Thank you! Your message has been sent successfully.");
     event.target.reset();
+}
+
+let watches = [
+    { name: "Omega",          price: 850000,   movement: "Automatic", water: 30,  warranty: 1, rating: 8.5, img: "Images/Vintage/Image-P-05.png" },
+    { name: "Longines",       price: 650000,   movement: "Manual",    water: 30,  warranty: 1, rating: 8.0, img: "Images/Vintage/Image-P-01.png" },
+    { name: "Tissot",         price: 420000,   movement: "Automatic", water: 30,  warranty: 1, rating: 7.0, img: "Images/Vintage/Image-P-06.png" },
+    { name: "Seiko",          price: 185000,   movement: "Automatic", water: 30,  warranty: 1, rating: 6.5, img: "Images/Vintage/Image-P-03.png" },
+
+    { name: "Rolex",          price: 5000000,  movement: "Automatic", water: 100, warranty: 5, rating: 9.5, img: "Images/Luxury/Image_P01.png" },
+    { name: "Patek Philippe", price: 12500000, movement: "Automatic", water: 30,  warranty: 5, rating: 10,  img: "Images/Luxury/Image_P02.png" },
+    { name: "Cartier",        price: 2400000,  movement: "Automatic", water: 30,  warranty: 3, rating: 8.5, img: "Images/Luxury/Image_P06.png" },
+    { name: "TAG Heuer",      price: 1450000,  movement: "Automatic", water: 100, warranty: 2, rating: 8.0, img: "Images/Luxury/Image_P04.png" },
+
+    { name: "Apple Watch",    price: 225000,   movement: "Smart OS",  water: 50,  warranty: 1, rating: 9.0, img: "Images/Smart/Image_p_01.jfif" },
+    { name: "Samsung",        price: 115000,   movement: "Smart OS",  water: 50,  warranty: 1, rating: 8.0, img: "Images/Smart/Image_p_03.jfif" },
+    { name: "Garmin",         price: 185000,   movement: "Smart OS",  water: 100, warranty: 1, rating: 8.5, img: "Images/Smart/Image_p_06.jfif" },
+    { name: "Fossil",         price: 68000,    movement: "Smart OS",  water: 30,  warranty: 2, rating: 6.5, img: "Images/Smart/Image_p_04.jfif" }
+];
+
+let options = '<option value="">-- Select Watch --</option>';
+for (var i = 0; i < watches.length; i++) {
+    options += '<option value="' + i + '">' + watches[i].name + '</option>';
+}
+document.getElementById("watch1").innerHTML = options;
+document.getElementById("watch2").innerHTML = options;
+
+
+function compareWatches() {
+    let a = document.getElementById("watch1").value;
+    let b = document.getElementById("watch2").value;
+    let result = document.getElementById("result");
+
+    if (a === "" || b === "") {
+        result.innerHTML = '<div class="alert alert-danger text-center">Please select both watches.</div>';
+        return;
+    }
+    if (a === b) {
+        result.innerHTML = '<div class="alert alert-danger text-center">Please select two different watches.</div>';
+        return;
+    }
+
+    let w1 = watches[a];
+    let w2 = watches[b];
+
+    let winner = "";
+    if (w1.rating > w2.rating) {
+        winner = w1.name + " is the better watch (rating " + w1.rating + " vs " + w2.rating + ")";
+    } else if (w2.rating > w1.rating) {
+        winner = w2.name + " is the better watch (rating " + w2.rating + " vs " + w1.rating + ")";
+    } else {
+        winner = "Both watches are equally good";
+    }
+
+    result.innerHTML =
+        '<div class="row text-center mb-4">' +
+            '<div class="col-6"><img src="' + w1.img + '" class="img-fluid" style="max-height:200px" alt="' + w1.name + '"></div>' +
+            '<div class="col-6"><img src="' + w2.img + '" class="img-fluid" style="max-height:200px" alt="' + w2.name + '"></div>' +
+        '</div>' +
+
+        '<table class="table table-dark table-bordered text-center">' +
+            '<tr><th>Feature</th><th>' + w1.name + '</th><th>' + w2.name + '</th></tr>' +
+            '<tr><td>Price</td><td>Rs. ' + w1.price.toLocaleString() + '</td><td>Rs. ' + w2.price.toLocaleString() + '</td></tr>' +
+            '<tr><td>Movement</td><td>' + w1.movement + '</td><td>' + w2.movement + '</td></tr>' +
+            '<tr><td>Water Resistance</td><td>' + w1.water + ' m</td><td>' + w2.water + ' m</td></tr>' +
+            '<tr><td>Warranty</td><td>' + w1.warranty + ' year(s)</td><td>' + w2.warranty + ' year(s)</td></tr>' +
+            '<tr><td>Rating</td><td>' + w1.rating + ' / 10</td><td>' + w2.rating + ' / 10</td></tr>' +
+        '</table>' +
+
+        '<div class="alert alert-warning text-center fw-bold">' + winner + '</div>';
 }

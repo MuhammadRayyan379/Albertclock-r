@@ -78,7 +78,7 @@ body {
 
 .carousel-caption {
     bottom: 35%;
-    left: 8%;
+    left: 11%;
     right: auto;
     text-align: left;
     max-width: 450px;
@@ -374,6 +374,35 @@ body {
 
 .modal-info strong {
     color: #D4AF37;
+}
+
+.mbtns {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.mbtns .btn-gold {
+    padding: 9px 20px;
+    font-size: 14px;
+}
+
+.btn-book {
+    padding: 9px 20px;
+    font-size: 14px;
+    background: transparent;
+    border: 2px solid #D4AF37;
+    color: #D4AF37;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-book:hover {
+    background: #D4AF37;
+    color: #000;
 }
 
 @media (max-width: 600px) {
