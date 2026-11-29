@@ -581,6 +581,11 @@ body {
     border-radius: 4px;
 }
 
+.cinp option {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
 textarea.cinp {
     resize: none;
 }

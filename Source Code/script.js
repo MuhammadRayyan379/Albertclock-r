@@ -138,18 +138,27 @@ let watches = [
     { name: "Fossil",         price: 68000,    movement: "Smart OS",  water: 30,  warranty: 2, rating: 6.5, img: "Images/Smart/Image_p_04.jfif" }
 ];
 
-let options = '<option value="">-- Select Watch --</option>';
+var options = '<option value="">-- Select Watch --</option>';
 for (var i = 0; i < watches.length; i++) {
     options += '<option value="' + i + '">' + watches[i].name + '</option>';
 }
-document.getElementById("watch1").innerHTML = options;
-document.getElementById("watch2").innerHTML = options;
+var w1sel = document.getElementById("watch1");
+var w2sel = document.getElementById("watch2");
+if (w1sel) {
+    w1sel.innerHTML = options;
+}
+if (w2sel) {
+    w2sel.innerHTML = options;
+}
 
 
 function compareWatches() {
-    let a = document.getElementById("watch1").value;
-    let b = document.getElementById("watch2").value;
-    let result = document.getElementById("result");
+    var sel1 = document.getElementById("watch1");
+    var sel2 = document.getElementById("watch2");
+    var result = document.getElementById("result");
+    if (!sel1 || !sel2 || !result) return;
+    let a = sel1.value;
+    let b = sel2.value;
 
     if (a === "" || b === "") {
         result.innerHTML = '<div class="alert alert-danger text-center">Please select both watches.</div>';
