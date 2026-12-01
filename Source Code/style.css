@@ -97,6 +97,36 @@ body {
     margin-bottom: 20px;
 }
 
+@media (max-width: 768px) {
+    .carousel-item {
+        height: 420px;
+    }
+    .carousel-item img {
+        object-position: 75% center;
+    }
+    .carousel-caption {
+        bottom: 16%;
+        left: 8%;
+        right: 8%;
+        max-width: none;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 15px;
+        border-radius: 6px;
+    }
+    .carousel-caption h2 {
+        font-size: 26px;
+        letter-spacing: 1px;
+    }
+    .carousel-caption p {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+    .carousel-caption .btn-gold {
+        padding: 8px 18px;
+        font-size: 14px;
+    }
+}
+
 .btn-gold {
     background-color: #D4AF37;
     color: #000000;
