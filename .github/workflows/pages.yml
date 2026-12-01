@@ -28,9 +28,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site
-          cp -R "Source Code/Assets/." _site/
-          cp "Source Code/style.css" _site/style.css
-          cp "Source Code/script.js" _site/script.js
+          cp -R "Source Code/." _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
